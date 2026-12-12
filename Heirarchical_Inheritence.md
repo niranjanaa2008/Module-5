@@ -31,6 +31,80 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
+
+```python
+class Details:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def getName(self):
+        return self.name
+
+    def getAge(self):
+        return self.age
+
+
+class Employee(Details):
+    def __init__(self, name, age, employee_id, department):
+        super().__init__(name, age)
+        self.employee_id = employee_id
+        self.department = department
+
+    def getEmployeeDetails(self):
+        print(
+            f"Employee Name: {self.getName()}, Age: {self.getAge()}, "
+            f"ID: {self.employee_id}, Department: {self.department}"
+        )
+
+
+class Patient(Details):
+    def __init__(self, name, age, patient_id, disease):
+        super().__init__(name, age)
+        self.patient_id = patient_id
+        self.disease = disease
+
+    def getPatientDetails(self):
+        print(
+            f"Patient Name: {self.getName()}, Age: {self.getAge()}, "
+            f"ID: {self.patient_id}, Disease: {self.disease}"
+        )
+
+
+emp_name = input("Enter employee name: ")
+emp_age = int(input("Enter employee age: "))
+emp_id = input("Enter employee ID: ")
+emp_dept = input("Enter department: ")
+
+pat_name = input("Enter patient name: ")
+pat_age = int(input("Enter patient age: "))
+pat_id = input("Enter patient ID: ")
+pat_disease = input("Enter disease: ")
+
+emp = Employee(emp_name, emp_age, emp_id, emp_dept)
+pat = Patient(pat_name, pat_age, pat_id, pat_disease)
+
+print()
+emp.getEmployeeDetails()
+pat.getPatientDetails()
+```
+
+> **Source:** [`programs/hierarchical_inheritance.py`](programs/hierarchical_inheritance.py)
+
 ## Sample Output
 
+```text
+Enter employee name: Arun
+Enter employee age: 28
+Enter employee ID: EMP101
+Enter department: Engineering
+Enter patient name: Meena
+Enter patient age: 35
+Enter patient ID: PAT202
+Enter disease: Fever
+
+Employee Name: Arun, Age: 28, ID: EMP101, Department: Engineering
+Patient Name: Meena, Age: 35, ID: PAT202, Disease: Fever
+```
+
+![Output Screenshot](screenshots/hierarchical_inheritance.png)
